@@ -14,10 +14,19 @@ tri <- as.integer(substr(hiato$Trimestre, 6, 6))
 datas <- as.Date(sprintf("%d-%02d-01", ano, 3 * tri - 2))
 ```
 
+::: {.painel}
+
 ```{=html}
-<div class="legenda">
-  <span><i class="acima"></i>Acima do potencial</span>
-  <span><i class="abaixo"></i>Abaixo do potencial</span>
+<div class="topo">
+  <div class="legenda">
+    <span><i class="acima"></i>Acima do potencial</span>
+    <span><i class="abaixo"></i>Abaixo do potencial</span>
+  </div>
+  <div class="periodo">
+    <label for="inicio">Início</label><select id="inicio"></select>
+    <label for="fim">Fim</label><select id="fim"></select>
+    <button type="button" id="tudo">Série completa</button>
+  </div>
 </div>
 ```
 
@@ -25,9 +34,9 @@ datas <- as.Date(sprintf("%d-%02d-01", ano, 3 * tri - 2))
 # Barras azuis para hiato positivo e vermelhas para negativo
 barras <- JS("function(e) {
   var c = e.drawingContext, p = e.points, zero = e.dygraph.toDomYCoord(0);
-  var larg = p.length > 1 ? Math.max(1, 0.75 * (p[p.length - 1].canvasx - p[0].canvasx) / (p.length - 1)) : 8;
+  var larg = p.length > 1 ? Math.max(1, 0.75 * (p[p.length - 1].canvasx - p[0].canvasx) / (p.length - 1)) : 40;
   p.forEach(function(q) {
-    c.fillStyle = q.yval >= 0 ? '#2a78d6' : '#e34948';
+    c.fillStyle = q.yval >= 0 ? '#123f8c' : '#b3141c';
     c.fillRect(q.canvasx - larg / 2, Math.min(q.canvasy, zero), larg, Math.abs(q.canvasy - zero));
   });
 }")
@@ -38,34 +47,87 @@ trimestre <- JS("function(ms) {
 numero <- JS("function(v) {
   return v.toLocaleString('pt-BR', {minimumFractionDigits: 2, maximumFractionDigits: 2}).replace('-', '\\u2212') + '%';
 }")
-# Marcas do eixo X: um ano a cada 1, 2, 4 ou mais, conforme a largura e o zoom
-anos <- JS("function(a, b, pixels) {
-  var y0 = new Date(a).getUTCFullYear(), y1 = new Date(b).getUTCFullYear(), t = [];
+# Marcas do eixo X: trimestres em períodos curtos; senão, um ano a cada 1, 2, 4 ou mais
+marcas <- JS("function(a, b, pixels) {
+  var y0 = new Date(a).getUTCFullYear(), y1 = new Date(b).getUTCFullYear(), t = [], y, v;
+  var tri = (b - a) / 7.9e9;
+  if (tri <= 12 && tri * 58 <= pixels) {
+    for (y = y0; y <= y1; y++) for (var q = 0; q < 4; q++) {
+      v = Date.UTC(y, 3 * q, 1);
+      if (v >= a && v <= b) t.push({v: v, label: y + 'T' + (q + 1)});
+    }
+    return t;
+  }
   var passo = [1, 2, 4, 5, 10].find(function(s) { return (y1 - y0) / s * 48 <= pixels; }) || 10;
-  for (var y = Math.ceil(y0 / passo) * passo; y <= y1; y += passo) {
-    var v = Date.UTC(y, 0, 1);
+  for (y = Math.ceil(y0 / passo) * passo; y <= y1; y += passo) {
+    v = Date.UTC(y, 0, 1);
     if (v >= a && v <= b) t.push({v: v, label: String(y)});
   }
   return t;
 }")
 
+# Liga os campos Início e Fim ao gráfico e à barra de rolagem, nos dois sentidos
+periodo <- "function(el, x, trimestres) {
+  var g = this.dygraph, ini = document.getElementById('inicio'), fim = document.getElementById('fim');
+  var t = trimestres.map(function(s) { return Date.UTC(+s.slice(0, 4), 3 * (+s.slice(5) - 1), 1); });
+  var meio = 45 * 864e5;  // meio trimestre de folga, para não cortar as barras das pontas
+  trimestres.forEach(function(s, i) { ini.add(new Option(s, i)); fim.add(new Option(s, i)); });
+  function sincronizar() {
+    var w = g.xAxisRange(), a = t.findIndex(function(v) { return v >= w[0]; }), b = t.length - 1;
+    while (b > 0 && t[b] > w[1]) b--;
+    if (a < 0 || a > b) return;
+    ini.value = a; fim.value = b;
+    for (var i = 0; i < t.length; i++) { ini.options[i].disabled = i > b; fim.options[i].disabled = i < a; }
+  }
+  function aplicar() { g.updateOptions({dateWindow: [t[+ini.value] - meio, t[+fim.value] + meio]}); }
+  ini.addEventListener('change', aplicar);
+  fim.addEventListener('change', aplicar);
+  document.getElementById('tudo').addEventListener('click', function() { ini.value = 0; fim.value = t.length - 1; aplicar(); });
+  g.updateOptions({drawCallback: sincronizar});
+  sincronizar();
+
+  // Dica: trimestre mais próximo do cursor, acima ou abaixo dele
+  var dica = document.createElement('div');
+  dica.className = 'dica';
+  el.appendChild(dica);
+  function esconder() { dica.style.display = 'none'; }
+  el.addEventListener('pointermove', function(e) {
+    var r = el.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top, area = g.getArea();
+    if (px < area.x || px > area.x + area.w || py < area.y || py > area.y + area.h) return esconder();
+    var v = g.toDataXCoord(px), k = 0;
+    t.forEach(function(q, i) { if (Math.abs(q - v) < Math.abs(t[k] - v)) k = i; });
+    var h = g.getValue(k, 1);
+    dica.textContent = trimestres[k] + ': ' + h.toLocaleString('pt-BR', {minimumFractionDigits: 2, maximumFractionDigits: 2}).replace('-', '\\u2212') + '%';
+    dica.style.display = 'block';
+    var larg = dica.offsetWidth;
+    dica.style.left = Math.max(0, Math.min(r.width - larg, g.toDomXCoord(t[k]) - larg / 2)) + 'px';
+    dica.style.top = (py > 50 ? py - 44 : py + 24) + 'px';
+  });
+  el.addEventListener('pointerleave', esconder);
+}"
+
 dygraph(xts::xts(data.frame(Hiato = hiato$Hiato), datas)) |>
-  dySeries("Hiato", plotter = barras, color = "#333333") |>
-  dyAxis("x", valueFormatter = trimestre, drawGrid = FALSE, ticker = anos, rangePad = 8) |>
-  dyAxis("y", label = "Hiato (%)", valueFormatter = numero, valueRange = range(hiato$Hiato) + c(-1, 1)) |>
-  dyLimit(0, color = "#333333", strokePattern = "solid") |>
-  dyOptions(useDataTimezone = TRUE, rightGap = 25, gridLineColor = "#e3e3e3", axisLineColor = "#999999") |>
-  dyHighlight(highlightCircleSize = 0) |>
-  dyLegend(show = "follow")
+  dySeries("Hiato", plotter = barras, color = "#16324a") |>
+  dyAxis("x", valueFormatter = trimestre, drawGrid = FALSE, ticker = marcas, rangePad = 8) |>
+  dyAxis("y", label = "Hiato (%)", valueFormatter = numero, rangePad = 12) |>
+  dyLimit(0, color = "#16324a", strokePattern = "solid") |>
+  dyOptions(useDataTimezone = TRUE, includeZero = TRUE, rightGap = 25,
+            gridLineColor = "#b5e0ff", axisLineColor = "#3d6480") |>
+  dyHighlight(highlightCircleSize = 0, highlightSeriesBackgroundAlpha = 1) |>
+  dyLegend(show = "never") |>
+  dyRangeSelector(height = 44, fillColor = "#123f8c", strokeColor = "", retainDateWindow = FALSE) |>
+  onRender(periodo, data = hiato$Trimestre)
 ```
+
+:::
 
 ```{r}
 #| output: asis
 cat(sprintf(
   paste(
-    "::: {.fonte}\nDe %s a %s. Fonte: IBGE (SIDRA, tabela 1621). O potencial não é observado:",
-    "foi estimado com filtro HP (λ = 1600). Os últimos trimestres são os mais sujeitos a revisão.",
-    "Arraste sobre o gráfico para ampliar; dois cliques voltam ao início.\n:::\n"
+    "::: {.fonte}\nEscolha o período em Início e Fim ou arraste as alças da barra abaixo do gráfico.",
+    "Dados de %s a %s. Fonte: IBGE (SIDRA, tabela 1621). O potencial não é observado:",
+    "foi estimado com filtro HP (λ = 1600). Os últimos trimestres são os mais sujeitos a revisão.\n:::\n"
   ),
   hiato$Trimestre[1], tail(hiato$Trimestre, 1)
 ))
@@ -73,7 +135,9 @@ cat(sprintf(
 
 ## Tabela por trimestre
 
-PIB e potencial são índices de volume com ajuste sazonal (média de 1995 = 100). O trimestre mais recente vem primeiro. [Baixar em CSV](dados/hiato.csv)
+PIB e potencial são índices de volume com ajuste sazonal (média de 1995 = 100). O trimestre mais recente vem primeiro; role a tabela para ver os anteriores. [Baixar em CSV](dados/hiato.csv)
+
+::: {.rolagem tabindex="0" role="region" aria-label="Tabela do hiato por trimestre"}
 
 ```{r}
 fmt <- function(x) sub("-", "\u2212", formatC(x, format = "f", digits = 2, decimal.mark = ","))
@@ -85,3 +149,5 @@ knitr::kable(
   table.attr = 'class="hiato table table-sm" data-quarto-disable-processing="true"'
 )
 ```
+
+:::
