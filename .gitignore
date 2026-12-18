@@ -1,0 +1,10 @@
+rascunho/
+.quarto/
+.Rproj.user/
+.Rhistory
+.RData
+/*_files/
+*_cache/
+
+/.quarto/
+**/*.quarto_ipynb

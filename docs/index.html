@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Hiato do produto no Brasil</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-48eea8e06ff06eb442a2daacfce5ac08.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Nenhum resultado",
+    "search-matching-documents-text": "documentos correspondentes",
+    "search-copy-link-title": "Copiar link para a busca",
+    "search-hide-matches-text": "Esconder correspondências adicionais",
+    "search-more-match-text": "mais correspondência neste documento",
+    "search-more-matches-text": "mais correspondências neste documento",
+    "search-clear-button-title": "Limpar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Procurar"
+  }
+}</script>
+<link href="site_libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
+
+<script src="site_libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+
+<script src="site_libs/jquery-1.11.1/jquery.min.js"></script>
+
+<link href="site_libs/dygraphs-1.1.1/dygraph.css" rel="stylesheet">
+
+<script src="site_libs/dygraphs-1.1.1/dygraph-combined.js"></script>
+
+<script src="site_libs/dygraphs-1.1.1/shapes.js"></script>
+
+<script src="site_libs/moment-2.8.4/moment.js"></script>
+
+<script src="site_libs/moment-timezone-0.2.5/moment-timezone-with-data.js"></script>
+
+<script src="site_libs/moment-fquarter-1.0.0/moment-fquarter.min.js"></script>
+
+<script src="site_libs/dygraphs-binding-1.1.1.6/dygraphs.js"></script>
+
+
+
+<link rel="stylesheet" href="estilo.css">
+</head>
+
+<body class="quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Pular para o conteúdo principal</a>
+
+<div id="quarto-search-results"></div>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content column-page" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Hiato do produto no Brasil</h1>
+<p class="subtitle lead">Diferença entre o PIB e o produto potencial, em % do potencial</p>
+</div>
+
+
+
+<div class="quarto-title-meta column-page">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="legenda">
+  <span><i class="acima"></i>Acima do potencial</span>
+  <span><i class="abaixo"></i>Abaixo do potencial</span>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div class="dygraphs html-widget html-fill-item" id="htmlwidget-4c7a074a036ba9de2b37" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-4c7a074a036ba9de2b37">{"x":{"attrs":{"axes":{"x":{"pixelsPerLabel":60,"ticker":"function(a, b, pixels) {\n  var y0 = new Date(a).getUTCFullYear(), y1 = new Date(b).getUTCFullYear(), t = [];\n  var passo = [1, 2, 4, 5, 10].find(function(s) { return (y1 - y0) / s * 48 <= pixels; }) || 10;\n  for (var y = Math.ceil(y0 / passo) * passo; y <= y1; y += passo) {\n    var v = Date.UTC(y, 0, 1);\n    if (v >= a && v <= b) t.push({v: v, label: String(y)});\n  }\n  return t;\n}","valueFormatter":"function(ms) {\n  var d = new Date(ms);\n  return d.getUTCFullYear() + 'T' + (Math.floor(d.getUTCMonth() / 3) + 1);\n}","drawGrid":false,"drawAxis":true},"y":{"valueRange":[-10.8,4.54],"valueFormatter":"function(v) {\n  return v.toLocaleString('pt-BR', {minimumFractionDigits: 2, maximumFractionDigits: 2}).replace('-', '\\u2212') + '%';\n}","drawAxis":true}},"series":{"Hiato":{"axis":"y","plotter":"function(e) {\n  var c = e.drawingContext, p = e.points, zero = e.dygraph.toDomYCoord(0);\n  var larg = p.length > 1 ? Math.max(1, 0.75 * (p[p.length - 1].canvasx - p[0].canvasx) / (p.length - 1)) : 8;\n  p.forEach(function(q) {\n    c.fillStyle = q.yval >= 0 ? '#2a78d6' : '#e34948';\n    c.fillRect(q.canvasx - larg / 2, Math.min(q.canvasy, zero), larg, Math.abs(q.canvasy - zero));\n  });\n}"}},"labels":["quarter","Hiato"],"retainDateWindow":false,"colors":["#333333","#333333"],"xRangePad":8,"ylabel":"Hiato (%)","stackedGraph":false,"fillGraph":false,"fillAlpha":0.15,"stepPlot":false,"drawPoints":false,"pointSize":1,"drawGapEdgePoints":false,"connectSeparatedPoints":false,"strokeWidth":1,"strokeBorderColor":"white","colorValue":0.5,"colorSaturation":1,"includeZero":false,"drawAxesAtZero":false,"logscale":false,"axisTickSize":3,"axisLineColor":"#999999","axisLineWidth":0.3,"axisLabelColor":"black","axisLabelFontSize":14,"axisLabelWidth":60,"drawGrid":true,"gridLineColor":"#e3e3e3","gridLineWidth":0.3,"rightGap":25,"digitsAfterDecimal":2,"labelsKMB":false,"labelsKMG2":false,"labelsUTC":false,"maxNumberWidth":6,"animatedZooms":false,"mobileDisableYTouch":true,"disableZoom":false,"highlightCircleSize":0,"highlightSeriesBackgroundAlpha":0.5,"highlightSeriesOpts":[],"legend":"follow","labelsDivWidth":250,"labelsShowZeroValues":true,"labelsSeparateLines":false,"hideOverlayOnMouseOut":true},"scale":"quarterly","annotations":[],"shadings":[],"events":[{"pos":0,"labelLoc":"left","color":"#333333","strokePattern":[1,0],"axis":"y"}],"format":"date","data":[["1996-01-01T00:00:00.000Z","1996-04-01T00:00:00.000Z","1996-07-01T00:00:00.000Z","1996-10-01T00:00:00.000Z","1997-01-01T00:00:00.000Z","1997-04-01T00:00:00.000Z","1997-07-01T00:00:00.000Z","1997-10-01T00:00:00.000Z","1998-01-01T00:00:00.000Z","1998-04-01T00:00:00.000Z","1998-07-01T00:00:00.000Z","1998-10-01T00:00:00.000Z","1999-01-01T00:00:00.000Z","1999-04-01T00:00:00.000Z","1999-07-01T00:00:00.000Z","1999-10-01T00:00:00.000Z","2000-01-01T00:00:00.000Z","2000-04-01T00:00:00.000Z","2000-07-01T00:00:00.000Z","2000-10-01T00:00:00.000Z","2001-01-01T00:00:00.000Z","2001-04-01T00:00:00.000Z","2001-07-01T00:00:00.000Z","2001-10-01T00:00:00.000Z","2002-01-01T00:00:00.000Z","2002-04-01T00:00:00.000Z","2002-07-01T00:00:00.000Z","2002-10-01T00:00:00.000Z","2003-01-01T00:00:00.000Z","2003-04-01T00:00:00.000Z","2003-07-01T00:00:00.000Z","2003-10-01T00:00:00.000Z","2004-01-01T00:00:00.000Z","2004-04-01T00:00:00.000Z","2004-07-01T00:00:00.000Z","2004-10-01T00:00:00.000Z","2005-01-01T00:00:00.000Z","2005-04-01T00:00:00.000Z","2005-07-01T00:00:00.000Z","2005-10-01T00:00:00.000Z","2006-01-01T00:00:00.000Z","2006-04-01T00:00:00.000Z","2006-07-01T00:00:00.000Z","2006-10-01T00:00:00.000Z","2007-01-01T00:00:00.000Z","2007-04-01T00:00:00.000Z","2007-07-01T00:00:00.000Z","2007-10-01T00:00:00.000Z","2008-01-01T00:00:00.000Z","2008-04-01T00:00:00.000Z","2008-07-01T00:00:00.000Z","2008-10-01T00:00:00.000Z","2009-01-01T00:00:00.000Z","2009-04-01T00:00:00.000Z","2009-07-01T00:00:00.000Z","2009-10-01T00:00:00.000Z","2010-01-01T00:00:00.000Z","2010-04-01T00:00:00.000Z","2010-07-01T00:00:00.000Z","2010-10-01T00:00:00.000Z","2011-01-01T00:00:00.000Z","2011-04-01T00:00:00.000Z","2011-07-01T00:00:00.000Z","2011-10-01T00:00:00.000Z","2012-01-01T00:00:00.000Z","2012-04-01T00:00:00.000Z","2012-07-01T00:00:00.000Z","2012-10-01T00:00:00.000Z","2013-01-01T00:00:00.000Z","2013-04-01T00:00:00.000Z","2013-07-01T00:00:00.000Z","2013-10-01T00:00:00.000Z","2014-01-01T00:00:00.000Z","2014-04-01T00:00:00.000Z","2014-07-01T00:00:00.000Z","2014-10-01T00:00:00.000Z","2015-01-01T00:00:00.000Z","2015-04-01T00:00:00.000Z","2015-07-01T00:00:00.000Z","2015-10-01T00:00:00.000Z","2016-01-01T00:00:00.000Z","2016-04-01T00:00:00.000Z","2016-07-01T00:00:00.000Z","2016-10-01T00:00:00.000Z","2017-01-01T00:00:00.000Z","2017-04-01T00:00:00.000Z","2017-07-01T00:00:00.000Z","2017-10-01T00:00:00.000Z","2018-01-01T00:00:00.000Z","2018-04-01T00:00:00.000Z","2018-07-01T00:00:00.000Z","2018-10-01T00:00:00.000Z","2019-01-01T00:00:00.000Z","2019-04-01T00:00:00.000Z","2019-07-01T00:00:00.000Z","2019-10-01T00:00:00.000Z","2020-01-01T00:00:00.000Z","2020-04-01T00:00:00.000Z","2020-07-01T00:00:00.000Z","2020-10-01T00:00:00.000Z","2021-01-01T00:00:00.000Z","2021-04-01T00:00:00.000Z","2021-07-01T00:00:00.000Z","2021-10-01T00:00:00.000Z","2022-01-01T00:00:00.000Z","2022-04-01T00:00:00.000Z","2022-07-01T00:00:00.000Z","2022-10-01T00:00:00.000Z","2023-01-01T00:00:00.000Z","2023-04-01T00:00:00.000Z","2023-07-01T00:00:00.000Z","2023-10-01T00:00:00.000Z","2024-01-01T00:00:00.000Z","2024-04-01T00:00:00.000Z","2024-07-01T00:00:00.000Z","2024-10-01T00:00:00.000Z","2025-01-01T00:00:00.000Z","2025-04-01T00:00:00.000Z","2025-07-01T00:00:00.000Z","2025-10-01T00:00:00.000Z","2026-01-01T00:00:00.000Z","2026-04-01T00:00:00.000Z","2026-07-01T00:00:00.000Z"],[-2.06,-1.35,1.8,0.36,0.97,0.98,1.81,2.21,-0.27,1,0.51,-1.09,-1.37,-1.32,-1.8,-0.91,-0.39,0.49,1.11,1.78,1.56,0.48,-0.66,-1.56,0.22,-0.25,0.45,0.73,-0.48,-2.1,-1.98,-1.8,-1.33,0.46,0.8,0.58,0.47,0.49,-1.08,-0.89,-0.33,-1.11,-0.55,-0.49,0.28,0.84,0.76,1.19,1.37,2.29,2.89,-2.03,-4.44,-3.67,-2.42,-0.9,0.15,0.47,0.42,0.97,1.46,1.71,0.74,0.97,-1.06,0.19,1.41,1.05,1.26,2.37,2.68,2.72,3.54,2.04,2.06,2.73,2.08,-0.11,-1.54,-2.06,-3.25,-2.78,-3.11,-3.07,-1.92,-1,-0.73,-0.15,0.49,0.33,1.22,0.89,1.04,1.47,1.29,1.94,-0.68,-9.800000000000001,-3.02,0.28,0.67,-0.57,-0.98,-0.24,-0.19,0.27,0.64,0.4,1.01,1.02,0.44,0.14,0.01,0.89,1.13,0.53,0.92,0.49,0.55,-0.05,0.25,-0.14,-1.24]],"fixedtz":true,"tzone":"UTC"},"evals":["attrs.axes.x.ticker","attrs.axes.x.valueFormatter","attrs.axes.y.valueFormatter","attrs.series.Hiato.plotter"],"jsHooks":[]}</script>
+</div>
+</div>
+<div class="fonte">
+<p>De 1996T1 a 2026T3. Fonte: IBGE (SIDRA, tabela 1621). O potencial não é observado: foi estimado com filtro HP (λ = 1600). Os últimos trimestres são os mais sujeitos a revisão. Arraste sobre o gráfico para ampliar; dois cliques voltam ao início.</p>
+</div>
+<section id="tabela-por-trimestre" class="level2">
+<h2 class="anchored" data-anchor-id="tabela-por-trimestre">Tabela por trimestre</h2>
+<p>PIB e potencial são índices de volume com ajuste sazonal (média de 1995 = 100). O trimestre mais recente vem primeiro. <a href="dados/hiato.csv">Baixar em CSV</a></p>
+<div class="cell">
+<div class="cell-output-display">
+<table class="hiato table table-sm" data-quarto-disable-processing="true">
+ <thead>
+  <tr>
+   <th style="text-align:left;"> Trimestre </th>
+   <th style="text-align:right;"> PIB </th>
+   <th style="text-align:right;"> Potencial </th>
+   <th style="text-align:right;"> Hiato (%) </th>
+  </tr>
+ </thead>
+<tbody>
+  <tr>
+   <td style="text-align:left;"> 2026T3 </td>
+   <td style="text-align:right;"> 198,03 </td>
+   <td style="text-align:right;"> 200,52 </td>
+   <td style="text-align:right;"> −1,24 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2026T2 </td>
+   <td style="text-align:right;"> 198,80 </td>
+   <td style="text-align:right;"> 199,07 </td>
+   <td style="text-align:right;"> −0,14 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2026T1 </td>
+   <td style="text-align:right;"> 198,13 </td>
+   <td style="text-align:right;"> 197,64 </td>
+   <td style="text-align:right;"> 0,25 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2025T4 </td>
+   <td style="text-align:right;"> 196,11 </td>
+   <td style="text-align:right;"> 196,21 </td>
+   <td style="text-align:right;"> −0,05 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2025T3 </td>
+   <td style="text-align:right;"> 195,87 </td>
+   <td style="text-align:right;"> 194,79 </td>
+   <td style="text-align:right;"> 0,55 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2025T2 </td>
+   <td style="text-align:right;"> 194,31 </td>
+   <td style="text-align:right;"> 193,37 </td>
+   <td style="text-align:right;"> 0,49 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2025T1 </td>
+   <td style="text-align:right;"> 193,72 </td>
+   <td style="text-align:right;"> 191,96 </td>
+   <td style="text-align:right;"> 0,92 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2024T4 </td>
+   <td style="text-align:right;"> 191,56 </td>
+   <td style="text-align:right;"> 190,55 </td>
+   <td style="text-align:right;"> 0,53 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2024T3 </td>
+   <td style="text-align:right;"> 191,28 </td>
+   <td style="text-align:right;"> 189,14 </td>
+   <td style="text-align:right;"> 1,13 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2024T2 </td>
+   <td style="text-align:right;"> 189,42 </td>
+   <td style="text-align:right;"> 187,74 </td>
+   <td style="text-align:right;"> 0,89 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2024T1 </td>
+   <td style="text-align:right;"> 186,37 </td>
+   <td style="text-align:right;"> 186,35 </td>
+   <td style="text-align:right;"> 0,01 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2023T4 </td>
+   <td style="text-align:right;"> 185,23 </td>
+   <td style="text-align:right;"> 184,97 </td>
+   <td style="text-align:right;"> 0,14 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2023T3 </td>
+   <td style="text-align:right;"> 184,42 </td>
+   <td style="text-align:right;"> 183,61 </td>
+   <td style="text-align:right;"> 0,44 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2023T2 </td>
+   <td style="text-align:right;"> 184,13 </td>
+   <td style="text-align:right;"> 182,27 </td>
+   <td style="text-align:right;"> 1,02 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2023T1 </td>
+   <td style="text-align:right;"> 182,78 </td>
+   <td style="text-align:right;"> 180,95 </td>
+   <td style="text-align:right;"> 1,01 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2022T4 </td>
+   <td style="text-align:right;"> 180,39 </td>
+   <td style="text-align:right;"> 179,66 </td>
+   <td style="text-align:right;"> 0,40 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2022T3 </td>
+   <td style="text-align:right;"> 179,56 </td>
+   <td style="text-align:right;"> 178,41 </td>
+   <td style="text-align:right;"> 0,64 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2022T2 </td>
+   <td style="text-align:right;"> 177,68 </td>
+   <td style="text-align:right;"> 177,20 </td>
+   <td style="text-align:right;"> 0,27 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2022T1 </td>
+   <td style="text-align:right;"> 175,71 </td>
+   <td style="text-align:right;"> 176,04 </td>
+   <td style="text-align:right;"> −0,19 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2021T4 </td>
+   <td style="text-align:right;"> 174,52 </td>
+   <td style="text-align:right;"> 174,93 </td>
+   <td style="text-align:right;"> −0,24 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2021T3 </td>
+   <td style="text-align:right;"> 172,19 </td>
+   <td style="text-align:right;"> 173,89 </td>
+   <td style="text-align:right;"> −0,98 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2021T2 </td>
+   <td style="text-align:right;"> 171,93 </td>
+   <td style="text-align:right;"> 172,91 </td>
+   <td style="text-align:right;"> −0,57 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2021T1 </td>
+   <td style="text-align:right;"> 173,16 </td>
+   <td style="text-align:right;"> 172,01 </td>
+   <td style="text-align:right;"> 0,67 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2020T4 </td>
+   <td style="text-align:right;"> 171,66 </td>
+   <td style="text-align:right;"> 171,19 </td>
+   <td style="text-align:right;"> 0,28 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2020T3 </td>
+   <td style="text-align:right;"> 165,30 </td>
+   <td style="text-align:right;"> 170,45 </td>
+   <td style="text-align:right;"> −3,02 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2020T2 </td>
+   <td style="text-align:right;"> 153,16 </td>
+   <td style="text-align:right;"> 169,80 </td>
+   <td style="text-align:right;"> −9,80 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2020T1 </td>
+   <td style="text-align:right;"> 168,09 </td>
+   <td style="text-align:right;"> 169,24 </td>
+   <td style="text-align:right;"> −0,68 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2019T4 </td>
+   <td style="text-align:right;"> 172,04 </td>
+   <td style="text-align:right;"> 168,77 </td>
+   <td style="text-align:right;"> 1,94 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2019T3 </td>
+   <td style="text-align:right;"> 170,54 </td>
+   <td style="text-align:right;"> 168,36 </td>
+   <td style="text-align:right;"> 1,29 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2019T2 </td>
+   <td style="text-align:right;"> 170,50 </td>
+   <td style="text-align:right;"> 168,03 </td>
+   <td style="text-align:right;"> 1,47 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2019T1 </td>
+   <td style="text-align:right;"> 169,51 </td>
+   <td style="text-align:right;"> 167,76 </td>
+   <td style="text-align:right;"> 1,04 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2018T4 </td>
+   <td style="text-align:right;"> 169,03 </td>
+   <td style="text-align:right;"> 167,55 </td>
+   <td style="text-align:right;"> 0,89 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2018T3 </td>
+   <td style="text-align:right;"> 169,43 </td>
+   <td style="text-align:right;"> 167,39 </td>
+   <td style="text-align:right;"> 1,22 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2018T2 </td>
+   <td style="text-align:right;"> 167,83 </td>
+   <td style="text-align:right;"> 167,29 </td>
+   <td style="text-align:right;"> 0,33 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2018T1 </td>
+   <td style="text-align:right;"> 168,05 </td>
+   <td style="text-align:right;"> 167,24 </td>
+   <td style="text-align:right;"> 0,49 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2017T4 </td>
+   <td style="text-align:right;"> 166,99 </td>
+   <td style="text-align:right;"> 167,24 </td>
+   <td style="text-align:right;"> −0,15 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2017T3 </td>
+   <td style="text-align:right;"> 166,09 </td>
+   <td style="text-align:right;"> 167,30 </td>
+   <td style="text-align:right;"> −0,73 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2017T2 </td>
+   <td style="text-align:right;"> 165,74 </td>
+   <td style="text-align:right;"> 167,42 </td>
+   <td style="text-align:right;"> −1,00 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2017T1 </td>
+   <td style="text-align:right;"> 164,37 </td>
+   <td style="text-align:right;"> 167,59 </td>
+   <td style="text-align:right;"> −1,92 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2016T4 </td>
+   <td style="text-align:right;"> 162,67 </td>
+   <td style="text-align:right;"> 167,82 </td>
+   <td style="text-align:right;"> −3,07 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2016T3 </td>
+   <td style="text-align:right;"> 162,87 </td>
+   <td style="text-align:right;"> 168,10 </td>
+   <td style="text-align:right;"> −3,11 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2016T2 </td>
+   <td style="text-align:right;"> 163,74 </td>
+   <td style="text-align:right;"> 168,43 </td>
+   <td style="text-align:right;"> −2,78 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2016T1 </td>
+   <td style="text-align:right;"> 163,31 </td>
+   <td style="text-align:right;"> 168,79 </td>
+   <td style="text-align:right;"> −3,25 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2015T4 </td>
+   <td style="text-align:right;"> 165,69 </td>
+   <td style="text-align:right;"> 169,17 </td>
+   <td style="text-align:right;"> −2,06 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2015T3 </td>
+   <td style="text-align:right;"> 166,96 </td>
+   <td style="text-align:right;"> 169,56 </td>
+   <td style="text-align:right;"> −1,54 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2015T2 </td>
+   <td style="text-align:right;"> 169,76 </td>
+   <td style="text-align:right;"> 169,94 </td>
+   <td style="text-align:right;"> −0,11 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2015T1 </td>
+   <td style="text-align:right;"> 173,84 </td>
+   <td style="text-align:right;"> 170,29 </td>
+   <td style="text-align:right;"> 2,08 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2014T4 </td>
+   <td style="text-align:right;"> 175,24 </td>
+   <td style="text-align:right;"> 170,59 </td>
+   <td style="text-align:right;"> 2,73 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2014T3 </td>
+   <td style="text-align:right;"> 174,33 </td>
+   <td style="text-align:right;"> 170,81 </td>
+   <td style="text-align:right;"> 2,06 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2014T2 </td>
+   <td style="text-align:right;"> 174,43 </td>
+   <td style="text-align:right;"> 170,95 </td>
+   <td style="text-align:right;"> 2,04 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2014T1 </td>
+   <td style="text-align:right;"> 177,03 </td>
+   <td style="text-align:right;"> 170,98 </td>
+   <td style="text-align:right;"> 3,54 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2013T4 </td>
+   <td style="text-align:right;"> 175,56 </td>
+   <td style="text-align:right;"> 170,91 </td>
+   <td style="text-align:right;"> 2,72 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2013T3 </td>
+   <td style="text-align:right;"> 175,29 </td>
+   <td style="text-align:right;"> 170,71 </td>
+   <td style="text-align:right;"> 2,68 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2013T2 </td>
+   <td style="text-align:right;"> 174,44 </td>
+   <td style="text-align:right;"> 170,40 </td>
+   <td style="text-align:right;"> 2,37 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2013T1 </td>
+   <td style="text-align:right;"> 172,09 </td>
+   <td style="text-align:right;"> 169,95 </td>
+   <td style="text-align:right;"> 1,26 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2012T4 </td>
+   <td style="text-align:right;"> 171,16 </td>
+   <td style="text-align:right;"> 169,39 </td>
+   <td style="text-align:right;"> 1,05 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2012T3 </td>
+   <td style="text-align:right;"> 171,09 </td>
+   <td style="text-align:right;"> 168,71 </td>
+   <td style="text-align:right;"> 1,41 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2012T2 </td>
+   <td style="text-align:right;"> 168,22 </td>
+   <td style="text-align:right;"> 167,91 </td>
+   <td style="text-align:right;"> 0,19 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2012T1 </td>
+   <td style="text-align:right;"> 165,23 </td>
+   <td style="text-align:right;"> 167,00 </td>
+   <td style="text-align:right;"> −1,06 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2011T4 </td>
+   <td style="text-align:right;"> 167,60 </td>
+   <td style="text-align:right;"> 166,00 </td>
+   <td style="text-align:right;"> 0,97 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2011T3 </td>
+   <td style="text-align:right;"> 166,11 </td>
+   <td style="text-align:right;"> 164,89 </td>
+   <td style="text-align:right;"> 0,74 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2011T2 </td>
+   <td style="text-align:right;"> 166,49 </td>
+   <td style="text-align:right;"> 163,70 </td>
+   <td style="text-align:right;"> 1,71 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2011T1 </td>
+   <td style="text-align:right;"> 164,80 </td>
+   <td style="text-align:right;"> 162,42 </td>
+   <td style="text-align:right;"> 1,46 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2010T4 </td>
+   <td style="text-align:right;"> 162,63 </td>
+   <td style="text-align:right;"> 161,08 </td>
+   <td style="text-align:right;"> 0,97 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2010T3 </td>
+   <td style="text-align:right;"> 160,34 </td>
+   <td style="text-align:right;"> 159,66 </td>
+   <td style="text-align:right;"> 0,42 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2010T2 </td>
+   <td style="text-align:right;"> 158,94 </td>
+   <td style="text-align:right;"> 158,20 </td>
+   <td style="text-align:right;"> 0,47 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2010T1 </td>
+   <td style="text-align:right;"> 156,93 </td>
+   <td style="text-align:right;"> 156,70 </td>
+   <td style="text-align:right;"> 0,15 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2009T4 </td>
+   <td style="text-align:right;"> 153,77 </td>
+   <td style="text-align:right;"> 155,17 </td>
+   <td style="text-align:right;"> −0,90 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2009T3 </td>
+   <td style="text-align:right;"> 149,90 </td>
+   <td style="text-align:right;"> 153,62 </td>
+   <td style="text-align:right;"> −2,42 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2009T2 </td>
+   <td style="text-align:right;"> 146,48 </td>
+   <td style="text-align:right;"> 152,06 </td>
+   <td style="text-align:right;"> −3,67 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2009T1 </td>
+   <td style="text-align:right;"> 143,82 </td>
+   <td style="text-align:right;"> 150,50 </td>
+   <td style="text-align:right;"> −4,44 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2008T4 </td>
+   <td style="text-align:right;"> 145,92 </td>
+   <td style="text-align:right;"> 148,95 </td>
+   <td style="text-align:right;"> −2,03 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2008T3 </td>
+   <td style="text-align:right;"> 151,65 </td>
+   <td style="text-align:right;"> 147,39 </td>
+   <td style="text-align:right;"> 2,89 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2008T2 </td>
+   <td style="text-align:right;"> 149,18 </td>
+   <td style="text-align:right;"> 145,84 </td>
+   <td style="text-align:right;"> 2,29 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2008T1 </td>
+   <td style="text-align:right;"> 146,26 </td>
+   <td style="text-align:right;"> 144,28 </td>
+   <td style="text-align:right;"> 1,37 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2007T4 </td>
+   <td style="text-align:right;"> 144,42 </td>
+   <td style="text-align:right;"> 142,72 </td>
+   <td style="text-align:right;"> 1,19 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2007T3 </td>
+   <td style="text-align:right;"> 142,25 </td>
+   <td style="text-align:right;"> 141,17 </td>
+   <td style="text-align:right;"> 0,76 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2007T2 </td>
+   <td style="text-align:right;"> 140,80 </td>
+   <td style="text-align:right;"> 139,63 </td>
+   <td style="text-align:right;"> 0,84 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2007T1 </td>
+   <td style="text-align:right;"> 138,49 </td>
+   <td style="text-align:right;"> 138,10 </td>
+   <td style="text-align:right;"> 0,28 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2006T4 </td>
+   <td style="text-align:right;"> 135,92 </td>
+   <td style="text-align:right;"> 136,58 </td>
+   <td style="text-align:right;"> −0,49 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2006T3 </td>
+   <td style="text-align:right;"> 134,35 </td>
+   <td style="text-align:right;"> 135,09 </td>
+   <td style="text-align:right;"> −0,55 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2006T2 </td>
+   <td style="text-align:right;"> 132,14 </td>
+   <td style="text-align:right;"> 133,63 </td>
+   <td style="text-align:right;"> −1,11 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2006T1 </td>
+   <td style="text-align:right;"> 131,76 </td>
+   <td style="text-align:right;"> 132,20 </td>
+   <td style="text-align:right;"> −0,33 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2005T4 </td>
+   <td style="text-align:right;"> 129,63 </td>
+   <td style="text-align:right;"> 130,80 </td>
+   <td style="text-align:right;"> −0,89 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2005T3 </td>
+   <td style="text-align:right;"> 128,03 </td>
+   <td style="text-align:right;"> 129,43 </td>
+   <td style="text-align:right;"> −1,08 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2005T2 </td>
+   <td style="text-align:right;"> 128,74 </td>
+   <td style="text-align:right;"> 128,11 </td>
+   <td style="text-align:right;"> 0,49 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2005T1 </td>
+   <td style="text-align:right;"> 127,42 </td>
+   <td style="text-align:right;"> 126,82 </td>
+   <td style="text-align:right;"> 0,47 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2004T4 </td>
+   <td style="text-align:right;"> 126,30 </td>
+   <td style="text-align:right;"> 125,57 </td>
+   <td style="text-align:right;"> 0,58 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2004T3 </td>
+   <td style="text-align:right;"> 125,35 </td>
+   <td style="text-align:right;"> 124,36 </td>
+   <td style="text-align:right;"> 0,80 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2004T2 </td>
+   <td style="text-align:right;"> 123,76 </td>
+   <td style="text-align:right;"> 123,19 </td>
+   <td style="text-align:right;"> 0,46 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2004T1 </td>
+   <td style="text-align:right;"> 120,44 </td>
+   <td style="text-align:right;"> 122,07 </td>
+   <td style="text-align:right;"> −1,33 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2003T4 </td>
+   <td style="text-align:right;"> 118,81 </td>
+   <td style="text-align:right;"> 120,99 </td>
+   <td style="text-align:right;"> −1,80 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2003T3 </td>
+   <td style="text-align:right;"> 117,58 </td>
+   <td style="text-align:right;"> 119,96 </td>
+   <td style="text-align:right;"> −1,98 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2003T2 </td>
+   <td style="text-align:right;"> 116,48 </td>
+   <td style="text-align:right;"> 118,97 </td>
+   <td style="text-align:right;"> −2,10 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2003T1 </td>
+   <td style="text-align:right;"> 117,47 </td>
+   <td style="text-align:right;"> 118,04 </td>
+   <td style="text-align:right;"> −0,48 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2002T4 </td>
+   <td style="text-align:right;"> 118,00 </td>
+   <td style="text-align:right;"> 117,14 </td>
+   <td style="text-align:right;"> 0,73 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2002T3 </td>
+   <td style="text-align:right;"> 116,81 </td>
+   <td style="text-align:right;"> 116,29 </td>
+   <td style="text-align:right;"> 0,45 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2002T2 </td>
+   <td style="text-align:right;"> 115,18 </td>
+   <td style="text-align:right;"> 115,47 </td>
+   <td style="text-align:right;"> −0,25 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2002T1 </td>
+   <td style="text-align:right;"> 114,94 </td>
+   <td style="text-align:right;"> 114,69 </td>
+   <td style="text-align:right;"> 0,22 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2001T4 </td>
+   <td style="text-align:right;"> 112,16 </td>
+   <td style="text-align:right;"> 113,94 </td>
+   <td style="text-align:right;"> −1,56 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2001T3 </td>
+   <td style="text-align:right;"> 112,47 </td>
+   <td style="text-align:right;"> 113,22 </td>
+   <td style="text-align:right;"> −0,66 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2001T2 </td>
+   <td style="text-align:right;"> 113,07 </td>
+   <td style="text-align:right;"> 112,53 </td>
+   <td style="text-align:right;"> 0,48 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2001T1 </td>
+   <td style="text-align:right;"> 113,61 </td>
+   <td style="text-align:right;"> 111,87 </td>
+   <td style="text-align:right;"> 1,56 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2000T4 </td>
+   <td style="text-align:right;"> 113,20 </td>
+   <td style="text-align:right;"> 111,22 </td>
+   <td style="text-align:right;"> 1,78 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2000T3 </td>
+   <td style="text-align:right;"> 111,82 </td>
+   <td style="text-align:right;"> 110,60 </td>
+   <td style="text-align:right;"> 1,11 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2000T2 </td>
+   <td style="text-align:right;"> 110,53 </td>
+   <td style="text-align:right;"> 109,99 </td>
+   <td style="text-align:right;"> 0,49 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2000T1 </td>
+   <td style="text-align:right;"> 108,98 </td>
+   <td style="text-align:right;"> 109,41 </td>
+   <td style="text-align:right;"> −0,39 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 1999T4 </td>
+   <td style="text-align:right;"> 107,85 </td>
+   <td style="text-align:right;"> 108,84 </td>
+   <td style="text-align:right;"> −0,91 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 1999T3 </td>
+   <td style="text-align:right;"> 106,34 </td>
+   <td style="text-align:right;"> 108,29 </td>
+   <td style="text-align:right;"> −1,80 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 1999T2 </td>
+   <td style="text-align:right;"> 106,34 </td>
+   <td style="text-align:right;"> 107,76 </td>
+   <td style="text-align:right;"> −1,32 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 1999T1 </td>
+   <td style="text-align:right;"> 105,78 </td>
+   <td style="text-align:right;"> 107,25 </td>
+   <td style="text-align:right;"> −1,37 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 1998T4 </td>
+   <td style="text-align:right;"> 105,59 </td>
+   <td style="text-align:right;"> 106,76 </td>
+   <td style="text-align:right;"> −1,09 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 1998T3 </td>
+   <td style="text-align:right;"> 106,81 </td>
+   <td style="text-align:right;"> 106,27 </td>
+   <td style="text-align:right;"> 0,51 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 1998T2 </td>
+   <td style="text-align:right;"> 106,85 </td>
+   <td style="text-align:right;"> 105,80 </td>
+   <td style="text-align:right;"> 1,00 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 1998T1 </td>
+   <td style="text-align:right;"> 105,04 </td>
+   <td style="text-align:right;"> 105,33 </td>
+   <td style="text-align:right;"> −0,27 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 1997T4 </td>
+   <td style="text-align:right;"> 107,17 </td>
+   <td style="text-align:right;"> 104,86 </td>
+   <td style="text-align:right;"> 2,21 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 1997T3 </td>
+   <td style="text-align:right;"> 106,27 </td>
+   <td style="text-align:right;"> 104,38 </td>
+   <td style="text-align:right;"> 1,81 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 1997T2 </td>
+   <td style="text-align:right;"> 104,93 </td>
+   <td style="text-align:right;"> 103,91 </td>
+   <td style="text-align:right;"> 0,98 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 1997T1 </td>
+   <td style="text-align:right;"> 104,43 </td>
+   <td style="text-align:right;"> 103,43 </td>
+   <td style="text-align:right;"> 0,97 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 1996T4 </td>
+   <td style="text-align:right;"> 103,32 </td>
+   <td style="text-align:right;"> 102,95 </td>
+   <td style="text-align:right;"> 0,36 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 1996T3 </td>
+   <td style="text-align:right;"> 104,31 </td>
+   <td style="text-align:right;"> 102,47 </td>
+   <td style="text-align:right;"> 1,80 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 1996T2 </td>
+   <td style="text-align:right;"> 100,60 </td>
+   <td style="text-align:right;"> 101,98 </td>
+   <td style="text-align:right;"> −1,35 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 1996T1 </td>
+   <td style="text-align:right;"> 99,41 </td>
+   <td style="text-align:right;"> 101,50 </td>
+   <td style="text-align:right;"> −2,06 </td>
+  </tr>
+</tbody>
+</table>
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiada");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiada");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Código deslocável","output":"Saída deslocável"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

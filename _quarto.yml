@@ -1,0 +1,25 @@
+project:
+  type: website
+  output-dir: docs          # o GitHub Pages publica esta pasta
+  render:
+    - index.qmd
+  resources:
+    - dados/hiato.csv
+    - .nojekyll
+
+website:
+  title: "Hiato do produto no Brasil"
+
+lang: pt-BR
+
+format:
+  html:
+    theme: cosmo
+    css: estilo.css
+    page-layout: full
+    toc: false
+
+execute:
+  echo: false
+  warning: false
+  message: false
