@@ -107,12 +107,12 @@ periodo <- "function(el, x, trimestres) {
 }"
 
 dygraph(xts::xts(data.frame(Hiato = hiato$Hiato), datas)) |>
-  dySeries("Hiato", plotter = barras, color = "#16324a") |>
+  dySeries("Hiato", plotter = barras, color = "#2b2b2b") |>
   dyAxis("x", valueFormatter = trimestre, drawGrid = FALSE, ticker = marcas, rangePad = 8) |>
   dyAxis("y", label = "Hiato (%)", valueFormatter = numero, rangePad = 12) |>
-  dyLimit(0, color = "#16324a", strokePattern = "solid") |>
+  dyLimit(0, color = "#2b2b2b", strokePattern = "solid") |>
   dyOptions(useDataTimezone = TRUE, disableZoom = TRUE, includeZero = TRUE, rightGap = 25,
-            gridLineColor = "#b5e0ff", axisLineColor = "#3d6480") |>
+            gridLineColor = "#d3cccc", axisLineColor = "#8a8383") |>
   dyHighlight(highlightCircleSize = 0, highlightSeriesBackgroundAlpha = 1) |>
   dyLegend(show = "never") |>
   dyRangeSelector(height = 44, fillColor = "#123f8c", strokeColor = "", retainDateWindow = FALSE) |>
