@@ -1,3 +1,7 @@
+/*-- scss:rules --*/
+// Entra no tema do Quarto, cujo arquivo muda de nome a cada alteração:
+// assim o navegador nunca usa estilos antigos com a página nova.
+
 /* Cores principais */
 :root { --pagina: #EEE9E9; --grafico: #87CEFF; --tinta: #16324a; }
 html, body, #quarto-content { background: var(--pagina) !important; }
@@ -27,9 +31,10 @@ html, body, #quarto-content { background: var(--pagina) !important; }
 .fonte { color: #4a4a4a; font-size: .9rem; margin: .7rem 0 2rem; }
 
 /* Tabela: rola dentro da própria caixa, com o cabeçalho fixo */
-.rolagem { max-height: 440px; overflow: auto; background: #fff; border: 1px solid #cfc8c8; border-radius: 8px; }
-/* O Quarto põe overflow nesta camada, o que impediria o cabeçalho fixo */
-.rolagem .cell-output-display { overflow: visible !important; }
+// Altura para o cabeçalho e 8 trimestres (2 anos)
+.rolagem { max-height: 362px; overflow: auto; background: #fff; border: 1px solid #cfc8c8; border-radius: 8px; }
+/* O Quarto põe overflow nesta camada: criaria barras no gráfico e soltaria o cabeçalho da tabela */
+.painel .cell-output-display, .rolagem .cell-output-display { overflow: visible !important; }
 table.hiato { width: 100%; margin: 0; font-variant-numeric: tabular-nums; }
 table.hiato thead th { position: sticky; top: 0; z-index: 1; background: #fff; box-shadow: 0 2px 0 var(--tinta); border: 0; }
-table.hiato td, table.hiato th { padding: .4rem .9rem; }
+table.hiato td, table.hiato th { padding: 0 .9rem; height: 40px; vertical-align: middle; }

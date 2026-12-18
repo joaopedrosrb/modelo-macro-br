@@ -14,8 +14,7 @@ lang: pt-BR
 
 format:
   html:
-    theme: cosmo
-    css: estilo.css
+    theme: [cosmo, estilo.scss]
     page-layout: full
     toc: false
 

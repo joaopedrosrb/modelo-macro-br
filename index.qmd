@@ -111,7 +111,7 @@ dygraph(xts::xts(data.frame(Hiato = hiato$Hiato), datas)) |>
   dyAxis("x", valueFormatter = trimestre, drawGrid = FALSE, ticker = marcas, rangePad = 8) |>
   dyAxis("y", label = "Hiato (%)", valueFormatter = numero, rangePad = 12) |>
   dyLimit(0, color = "#16324a", strokePattern = "solid") |>
-  dyOptions(useDataTimezone = TRUE, includeZero = TRUE, rightGap = 25,
+  dyOptions(useDataTimezone = TRUE, disableZoom = TRUE, includeZero = TRUE, rightGap = 25,
             gridLineColor = "#b5e0ff", axisLineColor = "#3d6480") |>
   dyHighlight(highlightCircleSize = 0, highlightSeriesBackgroundAlpha = 1) |>
   dyLegend(show = "never") |>
@@ -125,7 +125,7 @@ dygraph(xts::xts(data.frame(Hiato = hiato$Hiato), datas)) |>
 #| output: asis
 cat(sprintf(
   paste(
-    "::: {.fonte}\nEscolha o período em Início e Fim ou arraste as alças da barra abaixo do gráfico.",
+    "::: {.fonte}\nEscolha o período em Início e Fim ou arraste as alças da barra de rolagem abaixo do gráfico.",
     "Dados de %s a %s. Fonte: IBGE (SIDRA, tabela 1621). O potencial não é observado:",
     "foi estimado com filtro HP (λ = 1600). Os últimos trimestres são os mais sujeitos a revisão.\n:::\n"
   ),
@@ -135,7 +135,7 @@ cat(sprintf(
 
 ## Tabela por trimestre
 
-PIB e potencial são índices de volume com ajuste sazonal (média de 1995 = 100). O trimestre mais recente vem primeiro; role a tabela para ver os anteriores. [Baixar em CSV](dados/hiato.csv)
+PIB e potencial são índices de volume com ajuste sazonal (média de 1995 = 100). O trimestre mais recente vem primeiro; a tabela mostra 2 anos por vez, role para ver os anteriores. [Baixar em CSV](dados/hiato.csv)
 
 ::: {.rolagem tabindex="0" role="region" aria-label="Tabela do hiato por trimestre"}
 
